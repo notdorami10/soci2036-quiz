@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOCI2036 Quiz: Marriage and Family</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #59677b;
+      --accent: #4058ca;
+      --accent-dark: #3045a7;
+      --line: #dce2ec;
+      --background: #f2f5fa;
+      --correct: #126341;
+      --correct-bg: #eaf8ef;
+      --wrong: #a63232;
+      --wrong-bg: #fff0ef;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--background);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(22px, 5vw, 40px);
+      box-shadow: 0 12px 36px rgba(30, 45, 80, 0.07);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      line-height: 1.15;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 10px;
+      border: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      appearance: none;
+      background: #e7ebf3;
+    }
+
+    progress::-webkit-progress-bar {
+      background: #e7ebf3;
+      border-radius: 999px;
+    }
+
+    progress::-webkit-progress-value {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    progress::-moz-progress-bar {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .question-number {
+      margin: 30px 0 8px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.15rem, 3vw, 1.4rem);
+      line-height: 1.35;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #8799ff;
+      outline-offset: 3px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option:not(:disabled):hover {
+      border-color: var(--accent);
+      background: #f5f6ff;
+    }
+
+    .option:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .option.correct {
+      border-color: #5ba77d;
+      background: var(--correct-bg);
+    }
+
+    .option.incorrect {
+      border-color: #d88a86;
+      background: var(--wrong-bg);
+    }
+
+    .letter {
+      flex: 0 0 25px;
+      font-weight: 800;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f5f7fc;
+      border-left: 4px solid var(--accent);
+    }
+
+    .feedback h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+    }
+
+    .feedback p {
+      margin: 0;
+    }
+
+    .feedback .source {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .right-text { color: var(--correct); }
+    .wrong-text { color: var(--wrong); }
+
+    .primary {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 12px 19px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+    }
+
+    .primary:hover { background: var(--accent-dark); }
+
+    .result-score {
+      margin: 8px 0;
+      color: var(--accent);
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .result-note {
+      color: var(--muted);
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 10px; }
+      .card { border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <header>
+        <p class="eyebrow">SOCI2036 · Study quiz</p>
+        <h1>Marriage and Family</h1>
+        <p class="intro">
+          110 questions based on Lectures 2–12. Choose one answer per
+		  question to see immediate feedback.
+        </p>
+      </header>
+<section id="start-screen" aria-labelledby="start-heading">
+  <h2 id="start-heading">Choose question order</h2>
+  <p>How would you like to answer the questions?</p>
+
+  <button id="lecture-order-button" class="primary" type="button">
+    Lecture order
+  </button>
+  <button id="shuffle-button" class="primary" type="button">
+    Shuffle questions
+  </button>
+</section>
+
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progress-text">0 of 110 answered</span>
+      </div>
+      <progress
+        id="progress"
+        value="0"
+        max="110"
+        aria-label="Quiz progress"
+        aria-describedby="progress-text"
+      >0%</progress>
+
+      <section id="quiz-screen" aria-labelledby="question-heading">
+        <p class="question-number" id="question-number"></p>
+        <h2 id="question-heading"></h2>
+        <div class="options" id="options" aria-label="Answer choices"></div>
+
+        <div id="feedback" class="feedback" role="status" hidden>
+          <h3 id="feedback-title"></h3>
+          <p id="feedback-explanation"></p>
+          <p class="source" id="feedback-source"></p>
+        </div>
+
+        <button id="next-button" class="primary" type="button" hidden>
+          Next question
+        </button>
+      </section>
+
+      <section id="result-screen" aria-labelledby="result-heading" hidden>
+        <p class="question-number">Quiz complete</p>
+        <h2 id="result-heading" tabindex="-1">Your final score</h2>
+        <p class="result-score" id="score"></p>
+        <p class="result-note" id="result-message"></p>
+        <button id="restart-button" class="primary" type="button">
+          Try again
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question:
+          "A community expects people to marry within their own religious group, " +
+          "but outside their own clan. Which combination best describes these rules?",
+        options: [
+          "Religious exogamy and clan endogamy",
+          "Religious endogamy and clan exogamy",
+          "Religious homogamy and clan polygyny",
+          "Religious hypergamy and clan polyandry"
+        ],
+        answer: 1,
+        explanation:
+          "Endogamy means marrying within a specified group; exogamy means " +
+          "marrying outside a specified group. The same person can follow both " +
+          "rules when the relevant groups differ.",
+        source: "Lecture 2, slide 10."
+      },
+      {
+        question:
+          "Two university graduates marry each other. What concept most directly " +
+          "describes their similarity in education?",
+        options: [
+          "Educational homogamy",
+          "Polyandry",
+          "Clan exogamy",
+          "Marital deinstitutionalization"
+        ],
+        answer: 0,
+        explanation:
+          "Homogamy refers to a union between people with similar characteristics " +
+          "or backgrounds, such as education or religion.",
+        source: "Lecture 2, slide 10."
+      },
+      {
+        question:
+          "In Cherlin’s account, what most clearly distinguishes companionate " +
+          "marriage from an earlier institutional model?",
+        options: [
+          "It eliminates all expectations about marital behavior.",
+          "It places greater emphasis on companionship, romantic love, and " +
+            "emotional satisfaction.",
+          "It makes marriage legally unavailable to couples with children.",
+          "It requires partners to have identical educational qualifications."
+        ],
+        answer: 1,
+        explanation:
+          "The shift toward companionate marriage involved greater emphasis on " +
+          "partners as friends and lovers and on emotional satisfaction as a " +
+          "measure of marital success.",
+        source: "Lecture 2, slide 7."
+      },
+      {
+        question:
+          "Which change is most consistent with the transition toward " +
+          "individualized marriage described in Lecture 2?",
+        options: [
+          "A stronger assumption that all couples must follow one fixed marital path",
+          "Greater acceptance of cohabitation and evaluation of relationships " +
+            "in terms of individual self-expression",
+          "The disappearance of divorce and cohabitation",
+          "A return to marriage primarily as an arrangement between clans"
+        ],
+        answer: 1,
+        explanation:
+          "Lecture 2 connects individualized marriage with greater acceptance of " +
+          "diverse relationship pathways and an emphasis on the individual’s " +
+          "sense of self.",
+        source: "Lecture 2, slide 34."
+      },
+      {
+        question:
+          "Which finding would be most compatible with Cherlin’s argument that " +
+          "deinstitutionalization does not mean the end of marriage?",
+        options: [
+          "People increasingly pursue diverse relationship pathways, while some " +
+            "still regard a wedding as a valued achievement.",
+          "All couples stop marrying as soon as cohabitation becomes acceptable.",
+          "Marriage retains exactly the same meaning in every historical period.",
+          "Marriage becomes mandatory for every adult."
+        ],
+        answer: 0,
+        explanation:
+          "Deinstitutionalization refers to changing norms and greater diversity, " +
+          "not necessarily the disappearance of marriage. Marriage may retain " +
+          "symbolic value even when it is less obligatory.",
+        source: "Lecture 2, slide 26."
+      },
+      {
+        question:
+          "A researcher studies how laws, religious authorities, and parents " +
+          "define which relationships count as legitimate families. Which " +
+          "perspective from Lecture 2 is most directly relevant?",
+        options: [
+          "A knowledge-and-power perspective on family definitions",
+          "A purely biological explanation of partner choice",
+          "The assumption that families are unaffected by politics",
+          "A definition of marriage squeeze based only on birth ratios"
+        ],
+        answer: 0,
+        explanation:
+          "The lecture’s postmodern perspective asks how powerful institutions " +
+          "and actors define and enforce ideas about what families should be.",
+        source: "Lecture 2, slide 33."
+      },
+      {
+        question:
+          "What is the central mechanism in a marriage-squeeze explanation " +
+          "of singlehood?",
+        options: [
+          "An imbalance in the number of potential partners within a relevant " +
+            "marriage market",
+          "A universal preference for living alone",
+          "A legal requirement that all adults marry",
+          "The claim that love-based marriage always prevents divorce"
+        ],
+        answer: 0,
+        explanation:
+          "A marriage squeeze occurs when the numbers of potential partners " +
+          "are imbalanced. The relevant pool can also be shaped by norms about " +
+          "who is considered an acceptable partner.",
+        source: "Lecture 3, page 26."
+      },
+      {
+        question:
+          "Which scenario best illustrates a mismatch between social change " +
+          "and gendered marital expectations?",
+        options: [
+          "Women’s educational and career opportunities expand, while expectations " +
+            "that husbands should have higher status remain strong.",
+          "Everyone has the same income and the same partner preferences.",
+          "All individuals choose partners without any social influences.",
+          "A country records the number of marriages in a particular year."
+        ],
+        answer: 0,
+        explanation:
+          "The mismatch argument considers how women’s rising educational and " +
+          "occupational opportunities may interact with persistent gendered " +
+          "expectations about marriage. It is an explanation to investigate, " +
+          "not an assumption about every individual.",
+        source: "Lecture 3, page 12."
+      },
+      {
+        question:
+          "A study finds that highly educated women are more likely to be single " +
+          "than other women in one cross-sectional survey. Which conclusion is " +
+          "most defensible?",
+        options: [
+          "Education has been proven to cause singlehood.",
+          "The association alone cannot establish causation; age, preferences, " +
+            "and marriage-market conditions may also matter.",
+          "The finding proves that all single women prefer not to marry.",
+          "The finding rules out any role for gendered expectations."
+        ],
+        answer: 1,
+        explanation:
+          "A cross-sectional association does not by itself establish a causal " +
+          "effect. Other characteristics or mechanisms could help explain the " +
+          "pattern and would need to be investigated.",
+        source: "Application of the alternative explanations in Lecture 3, page 12."
+      },
+      {
+        question:
+          "The Lecture 3 census table reports that women made up 52.3% of people " +
+          "aged 15 and over whose highest completed education was a degree course. " +
+          "What can be concluded from this figure alone?",
+        options: [
+          "52.3% of all women aged 15 and over had completed a degree.",
+          "Women formed 52.3% of the people in this degree-completion category.",
+          "A degree caused 52.3% of women to remain single.",
+          "52.3% of degree holders were married."
+        ],
+        answer: 1,
+        explanation:
+          "The percentage describes the gender composition of the degree-completion " +
+          "category. It is not the percentage of all women with degrees, and it " +
+          "does not provide information about marital status or causation.",
+        source: "Lecture 3, page 50; table attributed to the 2021 Population Census."
+      }
+    ];
+// Five additional questions each for Lectures 2 and 3.
+// Answer indexes: 0 = A, 1 = B, 2 = C, 3 = D.
+
+questions.push(
+  // LECTURE 2: MARRIAGE AND SOCIAL CHANGE
+
+  {
+    question:
+      "In Cherlin's account, what does the deinstitutionalization of " +
+      "marriage primarily mean?",
+    options: [
+      "Marriage has disappeared from modern societies.",
+      "The social norms defining behavior in marriage have weakened.",
+      "Every couple rejects all marital expectations.",
+      "Marriage has become equally important in every society."
+    ],
+    answer: 1,
+    explanation:
+      "Deinstitutionalization refers to weaker shared norms about how " +
+      "people should behave in marriage. It does not mean marriage has ended.",
+    source: "Lecture 2, slide 16."
+  },
+  {
+    question:
+      "A couple uses marriage to demonstrate that they have achieved " +
+      "financial stability and reached an important life goal. This " +
+      "best illustrates marriage as:",
+    options: [
+      "A marker of prestige and individual achievement",
+      "A rule of clan exogamy",
+      "A guarantee of economic equality",
+      "An arrangement with no symbolic significance"
+    ],
+    answer: 0,
+    explanation:
+      "The lecture describes marriage as shifting, for some people, from " +
+      "a marker of conformity toward a symbol of prestige and achievement.",
+    source: "Lecture 2, slide 26."
+  },
+  {
+    question:
+      "Which finding would most directly challenge the belief that " +
+      "romantic love has always been the main basis for marriage?",
+    options: [
+      "Some contemporary couples value companionship.",
+      "Many historical marriages were arranged around family interests.",
+      "Some married couples celebrate anniversaries.",
+      "Some people today choose not to marry."
+    ],
+    answer: 1,
+    explanation:
+      "Historical variation, including arranged marriages shaped by family " +
+      "interests, challenges the assumption that love-based marriage is universal.",
+    source: "Lecture 2, slides 19 and 29."
+  },
+  {
+    question:
+      "Which combination would be most consistent with the weakening of " +
+      "previously established marital norms?",
+    options: [
+      "Identical gender roles in all households and declining cohabitation",
+      "Growing cohabitation and greater diversity in the division of labor",
+      "A universal requirement to marry before having children",
+      "The disappearance of all family relationships"
+    ],
+    answer: 1,
+    explanation:
+      "The lecture identifies growing cohabitation and changes in the " +
+      "division of labor as trends associated with deinstitutionalization.",
+    source: "Lecture 2, slide 43."
+  },
+  {
+    question:
+      "A society permits a man to have more than one wife at the same " +
+      "time. What is this marital arrangement called?",
+    options: [
+      "Monogamy",
+      "Polyandry",
+      "Endogamy",
+      "Polygyny"
+    ],
+    answer: 3,
+    explanation:
+      "Polygyny is a form of polygamy involving a man with multiple wives. " +
+      "Polyandry refers to a woman having multiple husbands.",
+    source: "Lecture 2, slide 19."
+  },
+
+  // LECTURE 3: SINGLEHOOD AND MARRIAGE MARKETS
+
+  {
+    question:
+      "A researcher finds that some unmarried adults live with a romantic " +
+      "partner. Why is this important when interpreting a rise in the " +
+      "unmarried population?",
+    options: [
+      "It proves that all unmarried people prefer marriage.",
+      "It shows that being unmarried is not necessarily the same as " +
+        "being without a partner.",
+      "It shows that cohabitation is legally identical to marriage everywhere.",
+      "It proves that marriage-market conditions do not matter."
+    ],
+    answer: 1,
+    explanation:
+      "An increase in unmarried people can include people who cohabit. " +
+      "Marital status alone does not establish whether someone has a partner.",
+    source: "Application of Lecture 3, page 12."
+  },
+  {
+    question:
+      "Two regions have equal numbers of men and women overall. Why could " +
+      "a marriage squeeze still occur within one educational group?",
+    options: [
+      "Overall demographic balance guarantees balance in every subgroup.",
+      "Education cannot influence the pool of potential partners.",
+      "The numbers of potential partners may differ within particular " +
+        "educational groups.",
+      "A marriage squeeze requires every person to be single."
+    ],
+    answer: 2,
+    explanation:
+      "Overall population balance can conceal imbalances within relevant " +
+      "partner pools. Norms about educational similarity can also affect " +
+      "which partners people consider suitable.",
+    source: "Lecture 3, page 26."
+  },
+  {
+    question:
+      "Which example best illustrates voluntary rather than involuntary " +
+      "singlehood?",
+    options: [
+      "A person wishes to marry but cannot find a suitable partner.",
+      "A person chooses not to marry despite having opportunities to do so.",
+      "A person is unable to meet potential partners because of social isolation.",
+      "A person wants to marry but faces a local imbalance in potential partners."
+    ],
+    answer: 1,
+    explanation:
+      "Voluntary singlehood involves choosing not to marry; involuntary " +
+      "singlehood refers to remaining unmarried despite wanting to marry. " +
+      "Individual circumstances can be more complicated than either category.",
+    source: "Application of Lecture 3, page 12."
+  },
+  {
+    question:
+      "Which research design would most directly investigate the proposed " +
+      "mismatch between rising women's status and traditional marital expectations?",
+    options: [
+      "Measure only the number of wedding venues in one city.",
+      "Compare women's education, partner preferences, and marital " +
+        "outcomes while considering age and other relevant factors.",
+      "Ask only married men about their favorite wedding traditions.",
+      "Assume that every educated woman has the same preferences."
+    ],
+    answer: 1,
+    explanation:
+      "The mismatch explanation concerns the relationship between women's " +
+      "rising status and gendered expectations. Studying education, " +
+      "preferences, and outcomes can help evaluate the proposed mechanism, " +
+      "although the results may not establish causation.",
+    source: "Application of Lecture 3, page 12."
+  },
+  {
+    question:
+      "Which observation is most consistent with a social-isolation " +
+      "explanation for difficulty finding a partner?",
+    options: [
+      "A person wants a partner but has few opportunities to meet new people.",
+      "A person chooses not to marry because they prefer remaining single.",
+      "A person marries someone with a similar educational background.",
+      "A couple places greater emphasis on emotional satisfaction."
+    ],
+    answer: 0,
+    explanation:
+      "Social isolation may restrict opportunities to meet potential " +
+      "partners. It is one possible explanation and should not be assumed " +
+      "to apply to every unmarried person.",
+    source: "Application of Lecture 3, page 2."
+  }
+);
+// Add 40 questions to the original 10.
+// Answer numbers are zero-based: 0 = A, 1 = B, 2 = C, 3 = D.
+
+const additionalQuestions = [
+  // =========================================================
+  // LECTURE 4: CONSUMERISM AND WEDDINGS
+  // =========================================================
+  {
+    question:
+      "A couple chooses an elaborate wedding partly to demonstrate their social " +
+      "standing. Which sociological interpretation best explains this choice?",
+    options: [
+      "Wedding consumption can function as a display of status.",
+      "Wedding spending is determined entirely by biological needs.",
+      "All couples with expensive weddings have strong marriages.",
+      "Marriage has no symbolic meaning in individualized societies."
+    ],
+    answer: 0,
+    explanation:
+      "Lecture 4 discusses weddings as opportunities to display a desirable " +
+      "lifestyle and distinguish oneself from others.",
+    source: "Lecture 4, page 41."
+  },
+  {
+    question:
+      "According to Lecture 4, why might social media influence wedding spending?",
+    options: [
+      "It removes all opportunities for comparison.",
+      "It can encourage peer comparison and spending on photogenic items.",
+      "It requires every couple to purchase the same services.",
+      "It guarantees that wedding costs will decrease."
+    ],
+    answer: 1,
+    explanation:
+      "Sharing wedding photos and videos can make visible details more " +
+      "important and encourage comparison with others.",
+    source: "Lecture 4, page 41."
+  },
+  {
+    question:
+      "A study finds that people who spent more on their wedding were more likely " +
+      "to divorce. Which conclusion is most defensible?",
+    options: [
+      "Expensive weddings directly cause divorce in every case.",
+      "Divorce causes every couple to spend more on their wedding.",
+      "The association alone does not establish that wedding spending causes divorce.",
+      "Wedding spending is unrelated to all other characteristics."
+    ],
+    answer: 2,
+    explanation:
+      "An association does not by itself establish causation. Financial stress, " +
+      "relationship characteristics, or other factors could also matter.",
+    source: "Lecture 4, page 35."
+  },
+  {
+    question:
+      "What does the lecture mean by calling the wedding a socially constructed " +
+      "'once-in-a-lifetime experience'?",
+    options: [
+      "The meaning of a wedding is shaped by cultural expectations and institutions.",
+      "All couples naturally want identical ceremonies.",
+      "Wedding rituals never change across time or place.",
+      "Commercial businesses have no role in wedding expectations."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture treats the ideal of a unique, romantic wedding as an " +
+      "experience shaped by social meanings rather than simply a natural desire.",
+    source: "Lecture 4, page 38."
+  },
+  {
+    question:
+      "Which example best illustrates how an institution beyond the couple can " +
+      "shape a wedding?",
+    options: [
+      "A couple's preferred color changes during planning.",
+      "Religious rules influence where and how a ceremony can be held.",
+      "One partner prefers tea to coffee.",
+      "A guest arrives five minutes early."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture identifies religion, family, markets, and politics as " +
+      "institutions that can shape wedding experiences.",
+    source: "Lecture 4, page 34."
+  },
+  {
+    question:
+      "In the lecture's historical comparison, what function could an upper-class " +
+      "marriage serve in the past?",
+    options: [
+      "It necessarily eliminated social inequality.",
+      "It could display wealth and establish alliances between families.",
+      "It was always free from economic considerations.",
+      "It prevented families from exchanging resources."
+    ],
+    answer: 1,
+    explanation:
+      "Lecture 4 describes historical upper-class marriages as potentially " +
+      "showcasing family wealth and forming alliances.",
+    source: "Lecture 4, page 36."
+  },
+  {
+    question:
+      "Which interpretation best connects individualized marriage with wedding " +
+      "consumption?",
+    options: [
+      "Weddings necessarily become legally compulsory.",
+      "Couples stop attaching symbolic importance to weddings.",
+      "Wedding choices may be used to express personal achievement and identity.",
+      "All wedding expenditure becomes purely practical."
+    ],
+    answer: 2,
+    explanation:
+      "As marriage becomes a marker of individual achievement, wedding spending " +
+      "can emphasize personal image, romance, and symbolic success.",
+    source: "Lecture 4, page 41."
+  },
+  {
+    question:
+      "Two partners argue over the cost and guest list of their ceremony. What " +
+      "does this example illustrate?",
+    options: [
+      "Wedding planning can itself become a source of relationship conflict.",
+      "Conflict proves that neither partner values the relationship.",
+      "Wedding decisions are always independent of family expectations.",
+      "Romantic ideals guarantee agreement about spending."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture notes that planning and consumption can create arguments, " +
+      "despite the romantic ideals associated with weddings.",
+    source: "Lecture 4, page 38."
+  },
+  {
+    question:
+      "A researcher wants to examine whether wedding spending reflects social " +
+      "inequality. Which question is most relevant?",
+    options: [
+      "Do wedding colors occur in nature?",
+      "How do couples' resources affect their ability to stage a desired wedding?",
+      "Does every wedding involve exactly the same number of guests?",
+      "Are all expensive weddings held in the same month?"
+    ],
+    answer: 1,
+    explanation:
+      "Examining differences in resources connects wedding consumption to " +
+      "social stratification and unequal opportunities to display status.",
+    source: "Lecture 4, page 41."
+  },
+  {
+    question:
+      "Which finding would most directly challenge the claim that an expensive " +
+      "wedding is a reliable indicator of a successful marriage?",
+    options: [
+      "Couples sometimes disagree about their preferred ceremony.",
+      "Wedding invitations come in different colors.",
+      "More expensive weddings are associated with a higher likelihood of divorce.",
+      "Some weddings include a banquet."
+    ],
+    answer: 2,
+    explanation:
+      "The study discussed in the lecture questions the assumption that " +
+      "higher wedding spending indicates better marital outcomes. It does not " +
+      "by itself establish a causal effect.",
+    source: "Lecture 4, page 35."
+  },
+
+  // =========================================================
+  // LECTURE 5: GENDER AND HOUSEWORK
+  // =========================================================
+  {
+    question:
+      "Under the time-availability hypothesis, what is the main reason one " +
+      "partner may do more housework than the other?",
+    options: [
+      "The partner has fewer competing time demands.",
+      "The partner is biologically suited to housework.",
+      "The partner always has more bargaining power.",
+      "Housework has no connection to work schedules."
+    ],
+    answer: 0,
+    explanation:
+      "The time-availability hypothesis emphasizes differences in available " +
+      "time and constraints, rather than bargaining power.",
+    source: "Lecture 5, slide 12."
+  },
+  {
+    question:
+      "Relative resources theory predicts that a partner with greater economic " +
+      "or non-economic resources will generally have:",
+    options: [
+      "Less influence over household decisions",
+      "More negotiating power over household arrangements",
+      "No ability to bargain about domestic work",
+      "Exactly the same income as their partner"
+    ],
+    answer: 1,
+    explanation:
+      "Relative resources theory links resources to bargaining power. A more " +
+      "resourceful partner may be better positioned to negotiate less housework.",
+    source: "Lecture 5, slide 46."
+  },
+  {
+    question:
+      "A woman earns more than her husband but takes on additional housework " +
+      "to affirm conventional femininity. Which theory most directly explains " +
+      "this pattern?",
+    options: [
+      "Time availability",
+      "Gender display or doing gender",
+      "Marriage squeeze",
+      "Demographic transition alone"
+    ],
+    answer: 1,
+    explanation:
+      "Gender display theory considers how people may perform conventional " +
+      "gender roles in daily life, including through housework.",
+    source: "Lecture 5, slide 29."
+  },
+  {
+    question:
+      "Which pattern would be most consistent with the time-availability " +
+      "hypothesis?",
+    options: [
+      "A partner reduces paid work hours and subsequently does more housework.",
+      "A partner does more housework solely to display femininity.",
+      "Higher earnings always produce more housework regardless of time.",
+      "Housework allocation never changes with work schedules."
+    ],
+    answer: 0,
+    explanation:
+      "The hypothesis predicts that a person with fewer work-time constraints " +
+      "may take on more housework. Other mechanisms could also contribute.",
+    source: "Lecture 5, slide 12."
+  },
+  {
+    question:
+      "Which pair consists mainly of tasks classified as core housework?",
+    options: [
+      "Cooking and laundry",
+      "Occasional home repairs and garden maintenance",
+      "Paying bills and repairing a fence",
+      "Investment planning and occasional outdoor repairs"
+    ],
+    answer: 0,
+    explanation:
+      "Core housework includes routine, ongoing tasks such as cooking, " +
+      "cleaning, laundry, and ironing.",
+    source: "Lecture 5, slide 35."
+  },
+  {
+    question:
+      "Why might counting only the number of household tasks give a misleading " +
+      "picture of gender equality?",
+    options: [
+      "All household tasks require exactly the same time and scheduling.",
+      "Some tasks are routine and time-consuming, while others are occasional.",
+      "Core housework does not involve labor.",
+      "Household tasks cannot be measured."
+    ],
+    answer: 1,
+    explanation:
+      "A count of tasks can overlook differences in frequency, duration, " +
+      "flexibility, and responsibility between core and non-core work.",
+    source: "Lecture 5, slides 35 and 41."
+  },
+  {
+    question:
+      "Which observation would most directly challenge a simple relative " +
+      "resources prediction?",
+    options: [
+      "Higher-earning wives consistently do less housework than lower-earning wives.",
+      "Female sole breadwinners do more housework than women in equal-earning couples.",
+      "Partners with more resources have greater bargaining power.",
+      "Couples sometimes negotiate household responsibilities."
+    ],
+    answer: 1,
+    explanation:
+      "A rise in women's housework when they are sole breadwinners is not " +
+      "easily explained by a simple linear resources prediction. Gender display " +
+      "offers one possible explanation.",
+    source: "Lecture 5, slide 29."
+  },
+  {
+    question:
+      "A study finds that couples who share housework more equally report higher " +
+      "marital satisfaction. What can the study establish from this association alone?",
+    options: [
+      "Equal housework definitely causes higher satisfaction.",
+      "Higher satisfaction definitely causes equal housework.",
+      "The variables are associated, but the direction and causes need further study.",
+      "Every couple must share every task exactly equally."
+    ],
+    answer: 2,
+    explanation:
+      "The association is compatible with several explanations, including " +
+      "effects in either direction or the influence of other factors.",
+    source: "Lecture 5, slide 37."
+  },
+  {
+    question:
+      "Why does Lecture 5 argue that studying paid employment alone gives an " +
+      "incomplete account of gender inequality?",
+    options: [
+      "Unpaid domestic labor and care are also important forms of work.",
+      "Household labor has no relationship to economic life.",
+      "Paid work and unpaid work are always equally distributed.",
+      "Only men perform work in the household."
+    ],
+    answer: 0,
+    explanation:
+      "Ignoring unpaid housework and care can obscure unequal workloads and " +
+      "the contribution of domestic labor to family life.",
+    source: "Lecture 5, slide 20."
+  },
+  {
+    question:
+      "A workplace introduces flexible hours for fathers. Which prediction " +
+      "follows most directly from the time-availability hypothesis?",
+    options: [
+      "Fathers may become more involved in housework if time constraints ease.",
+      "Fathers will necessarily stop participating in paid work.",
+      "Gender norms will automatically disappear.",
+      "All couples will immediately divide housework equally."
+    ],
+    answer: 0,
+    explanation:
+      "More flexible schedules may increase opportunities for fathers to " +
+      "participate in domestic work, although norms and other constraints can " +
+      "also affect outcomes.",
+    source: "Lecture 5, slide 12."
+  },
+
+  // =========================================================
+  // LECTURE 6: FERTILITY AND PARENTING
+  // =========================================================
+  {
+    question:
+      "Which development is most directly linked in the lecture to a decline " +
+      "in unintended fertility?",
+    options: [
+      "The contraceptive revolution",
+      "An increase in the cost of tutoring",
+      "A change in wedding banquet style",
+      "Greater use of social media at weddings"
+    ],
+    answer: 0,
+    explanation:
+      "Lecture 6 distinguishes intended from unintended fertility and links " +
+      "the decline in unintended births to changes in contraception.",
+    source: "Lecture 6, page 11."
+  },
+  {
+    question:
+      "A couple wants two children but has one because of high childcare costs. " +
+      "What does this example illustrate?",
+    options: [
+      "Ideal family size and realized fertility can differ.",
+      "Everyone's ideal family size is one.",
+      "Financial costs cannot affect childbearing decisions.",
+      "Unintended fertility is the only source of population change."
+    ],
+    answer: 0,
+    explanation:
+      "Fertility intentions and outcomes may differ when time, money, or other " +
+      "constraints limit people's ability to have their desired number of children.",
+    source: "Lecture 6, pages 11 and 21."
+  },
+  {
+    question:
+      "According to McDonald's gender equity theory, very low fertility is " +
+      "especially likely when:",
+    options: [
+      "Gender equity is high in education and employment but remains low in family life.",
+      "All institutions have identical levels of gender equity.",
+      "Women have no educational opportunities anywhere.",
+      "Childbearing is unaffected by institutional arrangements."
+    ],
+    answer: 0,
+    explanation:
+      "The theory emphasizes a mismatch between gender equity in individual-oriented " +
+      "institutions, such as education and work, and family-oriented institutions.",
+    source: "Lecture 6, page 21."
+  },
+  {
+    question:
+      "Which example best illustrates the parenting paradox described in the lecture?",
+    options: [
+      "A parent experiences both joy in raising a child and exhaustion from caregiving.",
+      "A parent has no responsibilities at home or at work.",
+      "Every parent feels only happiness and never experiences worry.",
+      "Parenting has no emotional dimension."
+    ],
+    answer: 0,
+    explanation:
+      "The parenting paradox captures the coexistence of rewarding experiences " +
+      "and the worry, time demands, and exhaustion associated with parenting.",
+    source: "Lecture 6, page 25."
+  },
+  {
+    question:
+      "In the lecture's discussion of a quantity-quality trade-off, parents may:",
+    options: [
+      "Invest more resources in fewer children.",
+      "Stop investing time and money in children's education.",
+      "Treat the number of children and resources per child as always unrelated.",
+      "Choose family size without considering any constraints."
+    ],
+    answer: 0,
+    explanation:
+      "The trade-off refers to the possibility that having fewer children " +
+      "allows more resources to be invested in each child. 'Quality' is the " +
+      "theory's terminology, not a judgment of children's worth.",
+    source: "Lecture 6, page 32."
+  },
+  {
+    question:
+      "A parent relies heavily on pediatricians, psychologists, and parenting " +
+      "books when making childrearing decisions. Which dimension of intensive " +
+      "parenting does this illustrate?",
+    options: [
+      "Expert-guided parenting",
+      "Marriage-market imbalance",
+      "Non-core housework",
+      "Religious exogamy"
+    ],
+    answer: 0,
+    explanation:
+      "Expert-guided parenting involves seeking advice from professionals " +
+      "and other sources presented as expert knowledge.",
+    source: "Lecture 6, page 33."
+  },
+  {
+    question:
+      "Which practice is most consistent with concerted cultivation?",
+    options: [
+      "Organizing children's schedules around structured activities and skill development",
+      "Assuming that parents never influence children's development",
+      "Avoiding all interaction with schools and institutions",
+      "Allowing no adult to make any decision about a child's care"
+    ],
+    answer: 0,
+    explanation:
+      "Concerted cultivation emphasizes active organization of activities " +
+      "and development. Access to the necessary time and resources is unequal.",
+    source: "Lecture 6, page 32."
+  },
+  {
+    question:
+      "Why might intensive parenting reproduce social inequality?",
+    options: [
+      "Families differ in their capacity to purchase activities and devote time to children.",
+      "All families have identical time and financial resources.",
+      "Parenting practices are completely independent of institutions.",
+      "Educational opportunities never depend on resources."
+    ],
+    answer: 0,
+    explanation:
+      "Intensive parenting can require substantial time, money, and knowledge. " +
+      "Unequal access to those resources may shape children's opportunities.",
+    source: "Lecture 6, pages 32–34."
+  },
+  {
+    question:
+      "The lecture links the rise of intensive parenting partly to uncertainty " +
+      "about social mobility. Which mechanism is most plausible?",
+    options: [
+      "Parents respond to competitive educational and labor markets by increasing investment.",
+      "Parents become certain that education no longer matters.",
+      "All families gain equal access to the same opportunities.",
+      "The importance of children's futures disappears."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture connects intensive parenting to inequality, perceived risks, " +
+      "limited mobility, and the growing importance of education in a knowledge economy.",
+    source: "Lecture 6, page 34."
+  },
+  {
+    question:
+      "Which statement best distinguishes an intensive-parenting ideology from " +
+      "a universal description of actual practice?",
+    options: [
+      "An ideology sets expectations; families may differ in whether they can or wish to follow them.",
+      "An ideology proves every parent behaves identically.",
+      "An ideology can never influence behavior.",
+      "An ideology is the same thing as a measure of household income."
+    ],
+    answer: 0,
+    explanation:
+      "Intensive mothering describes expectations about prioritizing children " +
+      "and investing resources. Parents' actual practices can vary with " +
+      "preferences and constraints.",
+    source: "Lecture 6, page 33."
+  },
+
+  // =========================================================
+  // LECTURE 7: WORK–FAMILY INTERFACE
+  // =========================================================
+  {
+    question:
+      "An employee misses a child's school event because of compulsory overtime. " +
+      "This is an example of:",
+    options: [
+      "Work-to-family conflict",
+      "Family-to-work conflict",
+      "Family-to-work facilitation",
+      "A marriage squeeze"
+    ],
+    answer: 0,
+    explanation:
+      "Work-to-family conflict occurs when demands from work make it harder " +
+      "to fulfill family responsibilities.",
+    source: "Lecture 7, slide 13."
+  },
+  {
+    question:
+      "A parent arrives late to work because an unexpected childcare arrangement " +
+      "falls through. This is an example of:",
+    options: [
+      "Work-to-family facilitation",
+      "Family-to-work conflict",
+      "Work-to-family conflict",
+      "Educational homogamy"
+    ],
+    answer: 1,
+    explanation:
+      "Family-to-work conflict occurs when demands or difficulties in family " +
+      "life interfere with work responsibilities.",
+    source: "Lecture 7, slide 13."
+  },
+  {
+    question:
+      "A supportive supervisor helps an employee arrange leave to care for a " +
+      "relative. Which concept best describes this positive link?",
+    options: [
+      "Work-to-family facilitation",
+      "Family-to-work conflict",
+      "Gender display",
+      "Wedding consumerism"
+    ],
+    answer: 0,
+    explanation:
+      "Work-to-family facilitation occurs when resources from work help " +
+      "someone meet demands or function better in family life.",
+    source: "Lecture 7, slide 13."
+  },
+  {
+    question:
+      "Which scenario best illustrates family-to-work facilitation?",
+    options: [
+      "A partner's emotional support helps an employee handle a difficult work project.",
+      "Overtime prevents an employee from attending a family dinner.",
+      "A childcare emergency makes an employee miss a meeting.",
+      "Workplace stress makes an employee irritable at home."
+    ],
+    answer: 0,
+    explanation:
+      "Family-to-work facilitation occurs when resources from family life " +
+      "help a person function in the work domain.",
+    source: "Lecture 7, slide 13."
+  },
+  {
+    question:
+      "In Hochschild's account, what is the 'second shift'?",
+    options: [
+      "Family and domestic work performed after or alongside paid employment",
+      "A second paid shift that every worker must take",
+      "The period before a couple marries",
+      "A shift from education into retirement"
+    ],
+    answer: 0,
+    explanation:
+      "The second shift refers to domestic and care work in addition to paid " +
+      "employment; the lecture emphasizes women's disproportionate responsibility.",
+    source: "Lecture 7, slide 15."
+  },
+  {
+    question:
+      "What does the lecture's idea of an asymmetrical work-family role system suggest?",
+    options: [
+      "Men and women may face different expectations about whether work or family takes priority.",
+      "Work and family expectations are always identical for everyone.",
+      "Only women participate in paid employment.",
+      "Only men experience work-family conflict."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture describes gendered expectations under which family is " +
+      "often permitted to influence women's work, while men's work is more " +
+      "often allowed to influence family life.",
+    source: "Lecture 7, slide 15."
+  },
+  {
+    question:
+      "A worker has sufficient family support to manage a demanding job, but " +
+      "their workplace offers too little flexibility to meet family demands. " +
+      "According to the lecture, which conclusion is most appropriate?",
+    options: [
+      "One direction of fit may be present, but overall work-family balance is incomplete.",
+      "Work-family balance is guaranteed whenever one direction of fit exists.",
+      "Family and work demands cannot affect each other.",
+      "The worker has no family resources."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture describes balance in terms of fit in both directions: " +
+      "family resources meeting work demands and work resources meeting family demands.",
+    source: "Lecture 7, slide 23."
+  },
+  {
+    question:
+      "Which is an example of reducing work demands as a boundary-spanning strategy?",
+    options: [
+      "Refusing overtime to protect time for family responsibilities",
+      "Adding unpaid overtime every week",
+      "Increasing the number of competing work deadlines",
+      "Eliminating all family responsibilities"
+    ],
+    answer: 0,
+    explanation:
+      "The lecture lists reducing hours, refusing overtime, and declining " +
+      "promotion as possible strategies for managing competing demands.",
+    source: "Lecture 7, slide 23."
+  },
+  {
+    question:
+      "Which situation best illustrates strain-based work-to-family conflict?",
+    options: [
+      "Stress from a difficult day at work leaves someone too irritable to enjoy family time.",
+      "A work meeting physically overlaps with a child's appointment.",
+      "A supportive colleague helps arrange family leave.",
+      "A partner's encouragement improves someone's work performance."
+    ],
+    answer: 0,
+    explanation:
+      "Strain-based conflict involves stress or exhaustion from one domain " +
+      "affecting functioning in another. A direct scheduling overlap is more " +
+      "clearly time-based.",
+    source: "Lecture 7, slide 5; see also slide 35."
+  },
+  {
+    question:
+      "Why does Lecture 7 connect intensive parenting to the work-family interface?",
+    options: [
+      "Parenting demands can increase the time and resources families need to coordinate with work.",
+      "Parenting and employment never compete for resources.",
+      "All families receive identical support from relatives and employers.",
+      "Education has no connection to family demands."
+    ],
+    answer: 0,
+    explanation:
+      "Intensive parenting, dual-earner arrangements, and reduced family " +
+      "support can increase the resources needed to manage work and family demands.",
+    source: "Lecture 7, slide 30."
+  }
+];
+
+// Keep the original questions and append the new ones.
+questions.push(...additionalQuestions);
+// Add 30 questions from Lectures 8–10.
+// Answer indexes: 0 = A, 1 = B, 2 = C, 3 = D.
+
+questions.push(
+  // =====================================================
+  // LECTURE 8: MARITAL QUALITY AND SATISFACTION
+  // =====================================================
+  {
+    question:
+      "A husband describes his marriage as satisfying, while his wife " +
+      "reports feeling unsupported. Which idea from Lecture 8 does this illustrate?",
+    options: [
+      "Partners in the same marriage can evaluate it differently.",
+      "Both partners must experience identical marital quality.",
+      "Marital satisfaction can be measured only through income.",
+      "Differences in satisfaction prove that divorce is inevitable."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture's 'his marriage, her marriage' idea highlights that " +
+      "partners may experience and evaluate the same relationship differently.",
+    source: "Lecture 8, slide 1."
+  },
+  {
+    question:
+      "A researcher measures marital happiness, emotional support, time " +
+      "spent together, and agreement on important issues. Why use several indicators?",
+    options: [
+      "Marital quality is identical to household income.",
+      "Marital quality has multiple subjective and behavioral dimensions.",
+      "A single disagreement proves that a marriage has failed.",
+      "Only observable behaviors can reveal anything about a relationship."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture treats marital quality as a broad concept that includes " +
+      "satisfaction, interaction, support, consensus, and other dimensions.",
+    source: "Lecture 8, slide 26."
+  },
+  {
+    question:
+      "A woman performs more housework than her husband but considers the " +
+      "arrangement fair because her mother did even more. Which concept " +
+      "best explains her assessment?",
+    options: [
+      "Spatial hypergamy",
+      "A comparison referent",
+      "The second shift",
+      "Work-to-family facilitation"
+    ],
+    answer: 1,
+    explanation:
+      "In the distributive justice perspective, people may assess fairness " +
+      "by comparing their situation with a partner, parent, or peer.",
+    source: "Lecture 8, slide 2."
+  },
+  {
+    question:
+      "A couple does not divide every task equally, but both partners feel " +
+      "the arrangement is fair because they discussed and agreed on it. " +
+      "Which concept is most relevant?",
+    options: [
+      "Procedural justice",
+      "Marriage squeeze",
+      "Educational homogamy",
+      "Intimate terrorism"
+    ],
+    answer: 0,
+    explanation:
+      "Procedural justice concerns how an arrangement is reached, including " +
+      "negotiation, compromise, and consensus.",
+    source: "Lecture 8, slide 2."
+  },
+  {
+    question:
+      "According to social exchange theory, what is a comparison level?",
+    options: [
+      "A legal requirement that couples share tasks equally",
+      "A person's expectation of the outcomes they should receive from a relationship",
+      "The number of people in a local marriage market",
+      "The total number of disagreements in a marriage"
+    ],
+    answer: 1,
+    explanation:
+      "The comparison level refers to expectations about relationship " +
+      "outcomes. It differs from the perceived alternatives available outside " +
+      "the relationship.",
+    source: "Lecture 8, slide 6."
+  },
+  {
+    question:
+      "A person evaluates whether living alone would be better than remaining " +
+      "in an unhappy marriage. Which social exchange concept is most relevant?",
+    options: [
+      "Comparison level of alternatives",
+      "Procedural justice",
+      "Concerted cultivation",
+      "Religious endogamy"
+    ],
+    answer: 0,
+    explanation:
+      "The comparison level of alternatives concerns a person's perception " +
+      "of options available outside the current relationship.",
+    source: "Lecture 8, slide 6."
+  },
+  {
+    question:
+      "Which research question is most consistent with the conflict perspective " +
+      "on marriage?",
+    options: [
+      "How do economic inequality and differences in bargaining power affect marital quality?",
+      "How do partners interpret a shared wedding anniversary ritual?",
+      "How does marriage contribute to social stability?",
+      "How many guests attended a couple's wedding?"
+    ],
+    answer: 0,
+    explanation:
+      "The conflict perspective emphasizes power imbalances, social inequality, " +
+      "economic resources, and unresolved conflict within relationships.",
+    source: "Lecture 8, slide 24."
+  },
+  {
+    question:
+      "One partner withdraws during arguments, which leads the other to " +
+      "criticize more, which then leads to further withdrawal. Which theory " +
+      "best directs attention to this feedback loop?",
+    options: [
+      "Systems theory",
+      "Marriage squeeze theory",
+      "Demographic transition theory",
+      "Spatial hypergamy"
+    ],
+    answer: 0,
+    explanation:
+      "Systems theory emphasizes interdependence and circular causality: " +
+      "each partner's behavior can influence and respond to the other's behavior.",
+    source: "Lecture 8, slide 31."
+  },
+  {
+    question:
+      "A researcher examines why one partner views a small anniversary gift " +
+      "as meaningful while the other considers it unimportant. Which perspective " +
+      "is most directly relevant?",
+    options: [
+      "Symbolic interactionism",
+      "Time availability",
+      "Marriage squeeze",
+      "Resource theory of domestic violence"
+    ],
+    answer: 0,
+    explanation:
+      "Symbolic interactionism focuses on the meanings partners attach to " +
+      "actions, symbols, communication, and rituals.",
+    source: "Lecture 8, slide 37."
+  },
+  {
+    question:
+      "Which statement best reflects Lecture 8's discussion of marital conflict?",
+    options: [
+      "Any conflict proves that a marriage is of low quality.",
+      "A satisfying marriage can include conflict; conflict and quality " +
+        "are related but not mutually exclusive.",
+      "A marriage without conflict must be satisfying to both partners.",
+      "Conflict is unrelated to how partners communicate."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture notes that good marriages can involve disagreements. " +
+      "The presence of conflict alone does not establish that a marriage is bad.",
+    source: "Lecture 8, slide 39."
+  },
+
+  // =====================================================
+  // LECTURE 9: DOMESTIC AND INTIMATE PARTNER VIOLENCE
+  // =====================================================
+  {
+    question:
+      "What is the key distinction between situational couple violence and " +
+      "intimate terrorism in Johnson's typology?",
+    options: [
+      "Whether the couple is legally married",
+      "Whether violence occurs as part of a broader pattern of control",
+      "Whether the partners have children",
+      "Whether the couple lives in a city"
+    ],
+    answer: 1,
+    explanation:
+      "The lecture distinguishes intimate terrorism by its combination of " +
+      "violence and controlling behavior. Situational violence is not part " +
+      "of the same broader pattern of control.",
+    source: "Lecture 9, slide 3."
+  },
+  {
+    question:
+      "A person uses threats, financial control, isolation, and physical " +
+      "violence to dominate a partner. Which category best fits this pattern?",
+    options: [
+      "Intimate terrorism",
+      "A routine marital disagreement",
+      "Work-to-family facilitation",
+      "Procedural justice"
+    ],
+    answer: 0,
+    explanation:
+      "The combination of violence with coercive control is characteristic " +
+      "of intimate terrorism in the lecture's typology.",
+    source: "Lecture 9, slides 3 and 13."
+  },
+  {
+    question:
+      "According to the conflict approach discussed in Lecture 9, which " +
+      "statement is most accurate?",
+    options: [
+      "Conflict inevitably becomes physical violence.",
+      "Conflict can occur in relationships without violence being used.",
+      "Violence is an unavoidable result of marriage.",
+      "All relationship conflicts involve coercive control."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture distinguishes relationship conflict from violence as a " +
+      "tactic. Conflict may be common, but violence is not inevitable.",
+    source: "Lecture 9, slide 5."
+  },
+  {
+    question:
+      "Why does Lecture 9 treat domestic violence as a social problem rather " +
+      "than only a private personality problem?",
+    options: [
+      "Community norms and social conditions can influence whether violence occurs.",
+      "Individual actions have no role in violence.",
+      "All communities have identical rates of violence.",
+      "Family violence occurs only between strangers."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture connects domestic violence to social conditions, including " +
+      "community attitudes and norms of intervention, as well as interpersonal factors.",
+    source: "Lecture 9, slides 2, 14 and 30."
+  },
+  {
+    question:
+      "Which example most directly illustrates economic control within " +
+      "an abusive relationship?",
+    options: [
+      "A couple jointly agrees on a household budget.",
+      "A partner prevents the other from accessing money or employment.",
+      "Both partners independently compare prices before shopping.",
+      "A couple disagrees once about the cost of a holiday."
+    ],
+    answer: 1,
+    explanation:
+      "Restricting a partner's access to money or work can be a way to " +
+      "maintain dependence and control. It differs from mutually agreed budgeting.",
+    source: "Lecture 9, slides 3 and 13."
+  },
+  {
+    question:
+      "What is a central feminist criticism of explanations that focus only " +
+      "on relationship conflict?",
+    options: [
+      "They may overlook violence as a means of controlling a partner.",
+      "They show that power never matters in intimate relationships.",
+      "They establish that economic control is unrelated to abuse.",
+      "They prove that every disagreement is violent."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture's feminist perspective emphasizes power and control, " +
+      "especially in intimate terrorism, rather than treating violence only " +
+      "as a response to disagreement.",
+    source: "Lecture 9, slide 13."
+  },
+  {
+    question:
+      "A community increasingly rejects partner violence and encourages " +
+      "people to intervene safely. Which mechanism discussed in Lecture 9 " +
+      "might this strengthen?",
+    options: [
+      "Social control against violence",
+      "Acceptance of violence as a private matter",
+      "A norm of automatic non-intervention",
+      "The belief that violence is inevitable"
+    ],
+    answer: 0,
+    explanation:
+      "Community disapproval and intervention are discussed as forms of " +
+      "social control that may reduce the conditions enabling violence.",
+    source: "Lecture 9, slides 14 and 30."
+  },
+  {
+    question:
+      "A survey finds that partner violence is less frequent in communities " +
+      "with stronger anti-violence norms. What can be concluded from the " +
+      "association alone?",
+    options: [
+      "Anti-violence norms have been proven to cause the lower rate.",
+      "The association is consistent with a possible protective role for " +
+        "norms, but other explanations require investigation.",
+      "Community conditions have no relationship with violence.",
+      "Every individual in those communities rejects violence."
+    ],
+    answer: 1,
+    explanation:
+      "The association supports further investigation of community norms, " +
+      "but it does not by itself rule out other differences between communities.",
+    source: "Lecture 9, slide 14."
+  },
+  {
+    question:
+      "Why is a perpetrator's motivation to use violence not sufficient on " +
+      "its own to explain whether violence occurs?",
+    options: [
+      "Opportunities and social controls may also affect whether motivation " +
+        "is acted upon.",
+      "Motivation and action are always identical.",
+      "Violence occurs only in public.",
+      "Social norms cannot influence behavior."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture argues that explanations should consider conditions " +
+      "enabling or constraining violence, not only motivations.",
+    source: "Lecture 9, slide 14."
+  },
+  {
+    question:
+      "Which case falls under the broader category of domestic or family " +
+      "violence discussed in Lecture 9, even though the lecture focuses on spouses?",
+    options: [
+      "Elder abuse within a family",
+      "A disagreement between unrelated strangers about a parking space",
+      "A debate between political parties",
+      "A workplace scheduling conflict between colleagues"
+    ],
+    answer: 0,
+    explanation:
+      "The lecture presents domestic or family violence as an umbrella " +
+      "category that includes elder abuse, child abuse, sibling violence, " +
+      "and intimate partner violence.",
+    source: "Lecture 9, slide 1."
+  },
+
+  // =====================================================
+  // LECTURE 10: CROSS-BORDER / INTERNATIONAL MARRIAGE
+  // =====================================================
+  {
+    question:
+      "A Hong Kong resident marries a person from another place. With respect " +
+      "to geographical origin, the lecture classifies this as a form of:",
+    options: [
+      "Exogamy",
+      "Endogamy",
+      "Polyandry",
+      "Concerted cultivation"
+    ],
+    answer: 0,
+    explanation:
+      "The lecture describes cross-border marriage as out-group marriage, " +
+      "or exogamy, with reference to geographical origin.",
+    source: "Lecture 10, slide 17."
+  },
+  {
+    question:
+      "What does spatial hypergamy refer to in Lecture 10?",
+    options: [
+      "Marriage involving movement to a place perceived as offering higher status or opportunities",
+      "Marriage between people who have the same level of education",
+      "A rule requiring people to marry within their village",
+      "An equal division of household tasks"
+    ],
+    answer: 0,
+    explanation:
+      "Spatial hypergamy describes marrying across places in a direction " +
+      "perceived as upward in status or opportunity. Perceived improvement " +
+      "does not guarantee better living conditions.",
+    source: "Lecture 10, slides 24 and 27."
+  },
+  {
+    question:
+      "A woman moves to Hong Kong through marriage expecting a better standard " +
+      "of living, but her household experiences poverty. What does this " +
+      "example challenge?",
+    options: [
+      "The assumption that geographical movement automatically produces " +
+        "upward mobility for every migrant spouse",
+      "The idea that economic conditions differ between households",
+      "The claim that marriage can involve migration",
+      "The possibility that expectations and outcomes differ"
+    ],
+    answer: 0,
+    explanation:
+      "The lecture contrasts the perception of marrying up with cases in " +
+      "which migrant spouses face poorer-than-expected living conditions.",
+    source: "Lecture 10, slide 24."
+  },
+  {
+    question:
+      "Which process could increase opportunities for people from different " +
+      "places to meet and marry?",
+    options: [
+      "Increased travel, study, and labor migration",
+      "The complete disappearance of cross-border movement",
+      "A rule that people may interact only with neighbors",
+      "Identical marriage markets in every location"
+    ],
+    answer: 0,
+    explanation:
+      "The lecture identifies travel, study, business, and migration as " +
+      "processes that can increase cross-border encounters.",
+    source: "Lecture 10, slide 35."
+  },
+  {
+    question:
+      "How might a marriage squeeze contribute to cross-border marriage?",
+    options: [
+      "Some people may seek partners elsewhere when they have difficulty " +
+        "finding a suitable partner locally.",
+      "It legally requires everyone to marry abroad.",
+      "It eliminates all differences in partner preferences.",
+      "It prevents people from migrating."
+    ],
+    answer: 0,
+    explanation:
+      "An imbalance or mismatch in a local marriage market can be one " +
+      "factor encouraging people to seek partners across borders. It is not " +
+      "the only explanation.",
+    source: "Lecture 10, slide 35."
+  },
+  {
+    question:
+      "A researcher assumes that all migrant wives depend financially on " +
+      "their husbands. Which lecture finding most directly challenges this?",
+    options: [
+      "Some migrant women are employed and may be their households' sole earners.",
+      "All migrant wives are unable to work.",
+      "Every cross-border marriage has the same financial arrangement.",
+      "Employment is unrelated to household resources."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture notes that many migrant women work and that some are " +
+      "sole earners. Cross-border couples should not be treated as identical.",
+    source: "Lecture 10, slide 30."
+  },
+  {
+    question:
+      "How might dependence on a spouse for residency or housing affect " +
+      "power within a marriage?",
+    options: [
+      "It may make leaving a difficult relationship harder and increase dependence.",
+      "It guarantees equal bargaining power.",
+      "It removes all institutional influence from family life.",
+      "It proves that every cross-border marriage is abusive."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture discusses how residency and housing arrangements can " +
+      "create unequal power and constrain options. This does not mean all " +
+      "cross-border marriages are abusive.",
+    source: "Lecture 10, slide 30."
+  },
+  {
+    question:
+      "A public discussion describes migrant wives as 'greedy' without " +
+      "evidence about individual circumstances. How should a sociologist " +
+      "treat this claim?",
+    options: [
+      "As a stereotype that should be examined rather than accepted as fact",
+      "As a proven description of all migrant wives",
+      "As evidence that migrant women never work",
+      "As a neutral measure of marital satisfaction"
+    ],
+    answer: 0,
+    explanation:
+      "Lecture 10 identifies stigmatizing public perceptions of cross-border " +
+      "couples. Such labels are social attitudes, not evidence about every individual.",
+    source: "Lecture 10, slide 2."
+  },
+  {
+    question:
+      "Which pathway is most consistent with the lecture's discussion of " +
+      "stigma and control in some cross-border marriages?",
+    options: [
+      "Stigma may contribute to pressure on masculinity, while controlling " +
+        "behavior may isolate a spouse.",
+      "Stigma guarantees violence in every relationship.",
+      "Social isolation always increases a person's access to support.",
+      "Economic control cannot affect relationship power."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture discusses stigma, masculinity, jealousy, and control as " +
+      "possible interconnected mechanisms. These patterns should not be " +
+      "assumed to describe every couple.",
+    source: "Lecture 10, slides 6 and 31."
+  },
+  {
+    question:
+      "Why might government policy toward cross-border marriage be mixed?",
+    options: [
+      "Governments may recognize potential labor and fertility contributions " +
+        "while also debating social resources and cultural differences.",
+      "Cross-border marriage has no relationship with migration policy.",
+      "All governments have identical priorities.",
+      "Government policy cannot affect marriage migrants."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture describes competing policy considerations, including " +
+      "labor supply and fertility on one hand, and concerns about cultural " +
+      "differences and social resources on the other.",
+    source: "Lecture 10, slides 15 and 35."
+  }
+);
+// Add 10 questions each for Lectures 11 and 12.
+// Answer indexes: 0 = A, 1 = B, 2 = C, 3 = D.
+
+questions.push(
+  // =====================================================
+  // LECTURE 11: DIVORCE AND SINGLE-PARENTHOOD
+  // =====================================================
+  {
+    question:
+      "Which measure does Lecture 11 identify as the best of the three " +
+      "common divorce-rate measures discussed?",
+    options: [
+      "The number of divorces divided by the number of marriages in the same year",
+      "The number of divorces per 1,000 people in the total population",
+      "The number of divorces per 1,000 women married to men",
+      "The percentage of recent marriages that will eventually end in divorce"
+    ],
+    answer: 2,
+    explanation:
+      "The refined divorce rate uses the population of married women as its " +
+      "denominator. The lecture notes that even this measure does not show " +
+      "the actual probability of divorce for each marriage.",
+    source: "Lecture 11, slide 3."
+  },
+  {
+    question:
+      "A report compares the number of marriages with the number of divorces " +
+      "recorded in the same year. What is an important limitation of this comparison?",
+    options: [
+      "It measures the lifetime probability that each marriage will end in divorce.",
+      "The marriages and divorces may involve different groups of people.",
+      "It includes only people who are currently married.",
+      "It measures the number of divorces per 1,000 married women."
+    ],
+    answer: 1,
+    explanation:
+      "The people marrying in a given year are not necessarily the same people " +
+      "divorcing that year, so this ratio should not be read as the percentage " +
+      "of marriages that will end in divorce.",
+    source: "Lecture 11, slide 3."
+  },
+  {
+    question:
+      "What does the crude divorce rate (CDR) measure?",
+    options: [
+      "Divorces per 1,000 people in the total population",
+      "Divorces per 1,000 currently married couples",
+      "Divorces per 1,000 women married to men",
+      "The percentage of people who have ever divorced"
+    ],
+    answer: 0,
+    explanation:
+      "The CDR counts divorces per 1,000 people in the total population. " +
+      "One limitation is that the denominator includes people who cannot marry.",
+    source: "Lecture 11, slide 3."
+  },
+  {
+    question:
+      "Which statement best describes no-fault divorce?",
+    options: [
+      "A divorce that requires one spouse to prove the other committed adultery",
+      "A divorce that does not require proof that either spouse did something wrong",
+      "A divorce that can be granted only if both spouses have children",
+      "A divorce that automatically removes all financial responsibilities between spouses"
+    ],
+    answer: 1,
+    explanation:
+      "No-fault divorce allows a marriage to be dissolved without requiring a " +
+      "showing of wrongdoing by either spouse; the lecture connects it with " +
+      "the irretrievable breakdown of marriage.",
+    source: "Lecture 11, slide 18."
+  },
+  {
+    question:
+      "Which statement matches the divorce patterns listed in Lecture 11?",
+    options: [
+      "Divorce is most likely only after many decades of marriage.",
+      "The lecture lists young marriage, parental divorce, and incompatible " +
+        "values among factors associated with divorce.",
+      "Having parents who divorced guarantees that a person will divorce.",
+      "The lecture identifies education as unrelated to divorce risk."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture lists several factors associated with divorce, including " +
+      "young age at marriage, parental divorce, dissimilarities between spouses, " +
+      "and low education. These are patterns, not guarantees for individuals.",
+    source: "Lecture 11, slide 22."
+  },
+  {
+    question:
+      "Which set of changes does Lecture 11 connect with the rise in divorce?",
+    options: [
+      "Less tolerance of divorce and fewer employment opportunities for women",
+      "A return to divorce laws requiring parliamentary approval",
+      "No-fault divorce legislation, greater emphasis on personal fulfillment, " +
+        "and women's employment opportunities",
+      "The disappearance of individual choice in marriage"
+    ],
+    answer: 2,
+    explanation:
+      "The lecture identifies legal change, cultural change—including greater " +
+      "emphasis on personal fulfillment and tolerance of divorce—and women's " +
+      "employment opportunities as relevant social changes.",
+    source: "Lecture 11, slide 15."
+  },
+  {
+    question:
+      "On the Holmes–Rahe stress scale shown in the lecture, divorce is assigned " +
+      "73 life-change units and the death of a spouse 100. What is the best interpretation?",
+    options: [
+      "Divorce is not stressful because its score is below 100.",
+      "The scores prove that every divorced person experiences the same level of stress.",
+      "Divorce is treated as a major stressful life event, though its score is " +
+        "lower than the death of a spouse.",
+      "The scale measures the probability that a person will divorce."
+    ],
+    answer: 2,
+    explanation:
+      "The scale presents divorce as a substantial life stressor. It does not " +
+      "mean every person's experience is identical or predict who will divorce.",
+    source: "Lecture 11, slide 30."
+  },
+  {
+    question:
+      "What class-related difficulty does Lecture 11 highlight for some " +
+      "single-parent families?",
+    options: [
+      "Lower-income parents are less likely to face any financial pressure after divorce.",
+      "Lower-class people may be more likely to divorce and may have fewer " +
+        "resources after divorce, increasing deprivation.",
+      "Class has no connection to family resources.",
+      "Divorce automatically increases the resources available to every parent."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture notes that lower-class people may be more likely to divorce " +
+      "while having fewer resources afterward, which can contribute to further " +
+      "deprivation.",
+    source: "Lecture 11, slide 39."
+  },
+  {
+    question:
+      "A chart compares parental involvement at home across different family " +
+      "structures. What conclusion is most careful?",
+    options: [
+      "Any observed difference proves that family structure alone caused it.",
+      "The chart proves that all children in one family type have the same outcome.",
+      "The chart describes differences in reported involvement, but does not " +
+        "by itself prove what caused them.",
+      "The chart shows that parental involvement cannot be measured."
+    ],
+    answer: 2,
+    explanation:
+      "A descriptive comparison can show differences in reported involvement, " +
+      "but it cannot by itself establish that family structure caused them. " +
+      "Resources, circumstances, and other factors may also matter.",
+    source: "Lecture 11, slide 37."
+  },
+  {
+    question:
+      "When considering a child's relationship with a non-resident parent, " +
+      "which distinction does Lecture 11 highlight?",
+    options: [
+      "Financial support and parent-child interaction are separate aspects " +
+        "to consider.",
+      "Financial support and interaction always have identical effects.",
+      "A non-resident parent can never provide material support.",
+      "Only the parent's household income matters."
+    ],
+    answer: 0,
+    explanation:
+      "The lecture distinguishes material support from interaction with a " +
+      "non-resident parent; these are different dimensions of the relationship.",
+    source: "Lecture 11, slide 39."
+  },
+
+  // =====================================================
+  // LECTURE 12: POPULATION AGING AND INTERGENERATIONAL RELATIONS
+  // =====================================================
+  {
+    question:
+      "In Bengtson's Solidarity Model, which dimension refers to emotional " +
+      "closeness and feelings about the relationship?",
+    options: [
+      "Associational solidarity",
+      "Affectual solidarity",
+      "Structural solidarity",
+      "Normative solidarity"
+    ],
+    answer: 1,
+    explanation:
+      "Affectual solidarity concerns the sentiments and evaluations people " +
+      "have about their intergenerational relationship, including emotional closeness.",
+    source: "Lecture 12, slide 12."
+  },
+  {
+    question:
+      "A researcher records how often adult children visit or contact their parents. " +
+      "Which dimension of solidarity is being measured?",
+    options: [
+      "Associational solidarity",
+      "Consensual solidarity",
+      "Normative solidarity",
+      "Functional solidarity"
+    ],
+    answer: 0,
+    explanation:
+      "Associational solidarity concerns the type and frequency of contact " +
+      "between generations.",
+    source: "Lecture 12, slide 12."
+  },
+  {
+    question:
+      "A parent and adult child have similar opinions and values. Which dimension " +
+      "does this illustrate?",
+    options: [
+      "Structural solidarity",
+      "Functional solidarity",
+      "Consensual solidarity",
+      "Affectual solidarity"
+    ],
+    answer: 2,
+    explanation:
+      "Consensual solidarity refers to agreement in opinions, values, and " +
+      "orientations between generations.",
+    source: "Lecture 12, slide 12."
+  },
+  {
+    question:
+      "An adult child provides practical care and emotional help to an older parent. " +
+      "Which dimension is most directly involved?",
+    options: [
+      "Functional solidarity",
+      "Associational solidarity",
+      "Consensual solidarity",
+      "Structural solidarity"
+    ],
+    answer: 0,
+    explanation:
+      "Functional solidarity concerns the giving and receiving of support, " +
+      "including instrumental and emotional assistance.",
+    source: "Lecture 12, slide 12."
+  },
+  {
+    question:
+      "Beliefs about what adult children should do for their parents are part of " +
+      "which dimension of the Solidarity Model?",
+    options: [
+      "Affectual solidarity",
+      "Normative solidarity",
+      "Associational solidarity",
+      "Consensual solidarity"
+    ],
+    answer: 1,
+    explanation:
+      "Normative solidarity concerns expectations about filial and parental " +
+      "obligations and family values.",
+    source: "Lecture 12, slide 12."
+  },
+  {
+    question:
+      "How does living near an older parent affect the opportunity for regular " +
+      "interaction? Which solidarity dimension best captures this?",
+    options: [
+      "Structural solidarity",
+      "Affectual solidarity",
+      "Consensual solidarity",
+      "Functional solidarity"
+    ],
+    answer: 0,
+    explanation:
+      "Structural solidarity concerns opportunities for interaction, including " +
+      "geographical proximity.",
+    source: "Lecture 12, slide 12."
+  },
+  {
+    question:
+      "Which description best matches the traditional stem-family arrangement " +
+      "discussed in Lecture 12?",
+    options: [
+      "The youngest daughter always lived separately and inherited the most.",
+      "The eldest son commonly lived with the family and received the largest " +
+        "portion of inherited assets.",
+      "All generations were expected to live in separate households.",
+      "Inheritance was unrelated to household structure."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture describes a traditional stem family in which the family lived " +
+      "with the eldest son, who received the largest portion of inherited assets; " +
+      "this arrangement was also connected with son preference.",
+    source: "Lecture 12, slide 9."
+  },
+  {
+    question:
+      "Research discussed in Lecture 12 finds that family forms have changed, " +
+      "but affectual solidarity remains high in many families. What does this suggest?",
+    options: [
+      "Any change in living arrangements proves that family ties have disappeared.",
+      "Intergenerational relations may be transforming rather than simply weakening.",
+      "Emotional closeness is the same as living in the same household.",
+      "Family relationships cannot be studied across time."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture distinguishes transformation from weakening. Changes in " +
+      "family arrangements do not necessarily mean that emotional ties have declined.",
+    source: "Lecture 12, slide 28."
+  },
+  {
+    question:
+      "Which gender pattern in support for older parents is described in Lecture 12?",
+    options: [
+      "Sons consistently provide more assistance than daughters in every culture.",
+      "Daughters usually provide more assistance; in China, daughters-in-law may " +
+        "also be an important source of support.",
+      "Daughters provide only financial support and no practical help.",
+      "The lecture says gender never shapes intergenerational support."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture notes that daughters usually provide more assistance to " +
+      "older parents and that daughters-in-law can also be important sources " +
+      "of support in China. These patterns should not be assumed to apply " +
+      "identically in every cultural context.",
+    source: "Lecture 12, slide 22."
+  },
+  {
+    question:
+      "Which statement best reflects the lecture's discussion of grandparenting?",
+    options: [
+      "Grandparenting always replaces parenting without costs for anyone.",
+      "Custodial care can be demanding, while flexible part-time grandparenting " +
+        "may offer older adults a productive role.",
+      "Grandparenting has no possible benefits for grandparents.",
+      "Children in skipped-generation households always have better school outcomes."
+    ],
+    answer: 1,
+    explanation:
+      "The lecture presents both potential benefits and costs: flexible " +
+      "grandparenting may provide a productive identity, while custodial care " +
+      "can be demanding and skipped-generation households may face challenges.",
+    source: "Lecture 12, slides 25–26."
+  }
+);
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+// Randomize the questions when the page first loads
+const lectureOrderQuestions = [...questions];
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+const startScreen = document.getElementById("start-screen");
+const progressContainer = document.getElementById("quiz-progress");
+const lectureOrderButton = document.getElementById("lecture-order-button");
+const shuffleButton = document.getElementById("shuffle-button");
+
+let selectedMode = "lecture";
+
+    const progress = document.getElementById("progress");
+    const progressText = document.getElementById("progress-text");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const questionNumber = document.getElementById("question-number");
+    const questionHeading = document.getElementById("question-heading");
+    const optionsContainer = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackExplanation = document.getElementById("feedback-explanation");
+    const feedbackSource = document.getElementById("feedback-source");
+    const nextButton = document.getElementById("next-button");
+    const scoreDisplay = document.getElementById("score");
+    const resultMessage = document.getElementById("result-message");
+    const restartButton = document.getElementById("restart-button");
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+restartButton.addEventListener("click", () => {
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+
+  shuffleArray(questions);
+
+  resultScreen.hidden = true;
+  quizScreen.hidden = false;
+  updateProgress(0);
+  renderQuestion();
+  questionHeading.setAttribute("tabindex", "-1");
+  questionHeading.focus();
+});
+function startQuiz(mode) {
+  selectedMode = mode;
+
+  // Always restore lecture order first.
+  questions.splice(0, questions.length, ...lectureOrderQuestions);
+
+  if (mode === "shuffle") {
+    shuffleArray(questions);
+  }
+
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+
+  startScreen.hidden = true;
+  progressContainer.hidden = false;
+  quizScreen.hidden = false;
+  resultScreen.hidden = true;
+
+  updateProgress(0);
+  renderQuestion();
+
+  questionHeading.setAttribute("tabindex", "-1");
+  questionHeading.focus();
+}
+
+lectureOrderButton.addEventListener("click", () => startQuiz("lecture"));
+shuffleButton.addEventListener("click", () => startQuiz("shuffle"));
+
+    function updateProgress(completed) {
+      progress.max = questions.length;
+	  progress.value = completed;
+      progressText.textContent = `${completed} of ${questions.length} answered`;
+    }
+questions.splice(0, questions.length, ...lectureOrderQuestions);
+
+if (selectedMode === "shuffle") {
+  shuffleArray(questions);
+}
+
+    function renderQuestion() {
+      const item = questions[currentQuestion];
+      answered = false;
+      feedback.hidden = true;
+      nextButton.hidden = true;
+      optionsContainer.replaceChildren();
+
+      questionNumber.textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+      questionHeading.textContent = item.question;
+
+      item.options.forEach((optionText, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = `${String.fromCharCode(65 + index)}.`;
+
+        const text = document.createElement("span");
+        text.textContent = optionText;
+
+        button.append(letter, text);
+        button.addEventListener("click", () => selectAnswer(index));
+        optionsContainer.append(button);
+      });
+    }
+function startQuiz(mode) {
+  selectedMode = mode;
+
+  // Restore the original lecture order before choosing the mode.
+  questions.splice(0, questions.length, ...lectureOrderQuestions);
+
+  if (mode === "shuffle") {
+    shuffleArray(questions);
+  }
+
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+
+  startScreen.hidden = true;
+  progressContainer.hidden = false;
+  quizScreen.hidden = false;
+
+  updateProgress(0);
+  renderQuestion();
+  questionHeading.focus();
+}
+
+lectureOrderButton.addEventListener("click", () => startQuiz("lecture"));
+shuffleButton.addEventListener("click", () => startQuiz("shuffle"));
+
+    function selectAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const item = questions[currentQuestion];
+      const isCorrect = selectedIndex === item.answer;
+      if (isCorrect) score++;
+
+      const buttons = optionsContainer.querySelectorAll("button");
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.answer) button.classList.add("correct");
+        if (index === selectedIndex && !isCorrect) {
+          button.classList.add("incorrect");
+        }
+      });
+
+      feedbackTitle.className = isCorrect ? "right-text" : "wrong-text";
+      feedbackTitle.textContent = isCorrect
+        ? "Correct"
+        : `Not quite. Correct answer: ${String.fromCharCode(65 + item.answer)}.`;
+
+      feedbackExplanation.textContent = item.explanation;
+      feedbackSource.textContent = item.source;
+      feedback.hidden = false;
+
+      updateProgress(currentQuestion + 1);
+      nextButton.textContent =
+        currentQuestion === questions.length - 1
+          ? "See final score"
+          : "Next question";
+      nextButton.hidden = false;
+    }
+
+    function showResults() {
+      quizScreen.hidden = true;
+      resultScreen.hidden = false;
+      scoreDisplay.textContent = `${score} / ${questions.length}`;
+
+      const percentage = Math.round((score / questions.length) * 100);
+      resultMessage.textContent =
+        `You answered ${percentage}% correctly. ` +
+        "Try again to revisit the explanations and lecture references.";
+
+      document.getElementById("result-heading").focus();
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (!answered) return;
+
+      if (currentQuestion === questions.length - 1) {
+        showResults();
+      } else {
+        currentQuestion++;
+        renderQuestion();
+      }
+    });
+
+    restartButton.addEventListener("click", () => {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      resultScreen.hidden = true;
+      quizScreen.hidden = false;
+      updateProgress(0);
+      renderQuestion();
+      questionHeading.setAttribute("tabindex", "-1");
+      questionHeading.focus();
+    });
+
+    updateProgress(0);
+    renderQuestion();
+  </script>
+</body>
+</html>
